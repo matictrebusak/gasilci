@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predlog strani gasilskega društva: prvi primer</title>
+<meta name="claude:search" content="Prvi primer predloga spletne strani prostovoljnega gasilskega društva v slovenščini. Rdeča enostranska stran s klicem v sili 112, novicami, seznamom intervencij, vpisom za gasilce, dogodki, namenitvijo dohodnine in kontaktnim obrazcem. Vsebina je primer.">
+<meta name="description" content="Demo predlog spletne strani za gasilsko društvo. Vsebina je primer.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --red:#c8102e; --red-dark:#8f0b20; --ink:#1b1d22; --muted:#5b6170;
+    --bg:#ffffff; --soft:#f5f3f1; --line:#e6e2de; --gold:#f2b705;
+    --radius:14px; --max:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .demo-bar{background:#111;color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+  .demo-bar b{color:var(--gold)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.2px}
+  .brand small{display:block;font-weight:500;color:var(--muted);font-size:13px;letter-spacing:0}
+  .menu{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+  .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#333}
+  .menu a:hover{background:var(--soft);color:var(--red)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{background:var(--red-dark)}
+  .btn.ghost{background:transparent;border:2px solid #fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  .burger{display:none;background:none;border:0;padding:8px;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;color:#fff;background:linear-gradient(120deg,#7d0a1c 0%,var(--red) 55%,#e2452b 100%);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:88px}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:18px 0 16px;letter-spacing:-.5px}
+  .hero p.lead{font-size:19px;max-width:560px;opacity:.95;margin:0 0 28px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .cta .btn{background:#fff;color:var(--red)}
+  .cta .btn:hover{background:#ffe9e4}
+  .emergency{background:#fff;color:var(--ink);border-radius:var(--radius);padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .emergency .num{font-size:72px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-2px}
+  .emergency h2{margin:0 0 6px;font-size:20px}
+  .emergency ul{margin:14px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+  .hero-wave{position:absolute;bottom:-1px;left:0;width:100%;height:60px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-44px;position:relative;z-index:2}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .stat b{display:block;font-size:34px;color:var(--red);line-height:1.1}
+  .stat span{color:var(--muted);font-size:15px}
+
+  section{padding:84px 0}
+  .soft{background:var(--soft)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px;flex-wrap:wrap}
+  .head h2{font-size:clamp(28px,3.4vw,38px);margin:0;letter-spacing:-.3px}
+  .head p{margin:6px 0 0;color:var(--muted);max-width:620px}
+  .link{color:var(--red);font-weight:700;text-decoration:none}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .art{background:linear-gradient(160deg,#ffe3dc,#fff4e0);border-radius:20px;padding:30px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+  .checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start}
+  .checks svg{flex:none;margin-top:3px}
+
+  /* cards */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .card .thumb{height:170px;display:flex;align-items:center;justify-content:center}
+  .card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);background:#fde8eb;border-radius:999px;padding:3px 10px;width:max-content}
+  .card h3{margin:2px 0 0;font-size:20px;line-height:1.3}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .date{font-size:14px;color:var(--muted)}
+
+  .join.two{grid-template-columns:repeat(2,1fr)}
+  /* interventions */
+  .table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .table th,.table td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15.5px}
+  .table th{background:#fafafa;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+  .p-fire{background:#fde8eb;color:var(--red)}
+  .p-tech{background:#e8f0fd;color:#1d4fb8}
+  .p-water{background:#e3f6f4;color:#0e7a6d}
+
+  /* join */
+  .join{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .join .card{padding:26px}
+  .join .ic{width:52px;height:52px;border-radius:14px;background:#fde8eb;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+  .banner{margin-top:28px;background:var(--ink);color:#fff;border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .banner h3{margin:0 0 6px;font-size:24px}
+  .banner p{margin:0;opacity:.85}
+
+  /* events */
+  .events{display:grid;gap:14px}
+  .event{display:grid;grid-template-columns:86px 1fr auto;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+  .cal{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:8px 0;line-height:1.1}
+  .cal b{display:block;font-size:28px}
+  .cal span{font-size:13px;text-transform:uppercase;letter-spacing:1px}
+  .event h3{margin:0;font-size:18px}
+  .event p{margin:2px 0 0;color:var(--muted);font-size:15px}
+
+  /* support */
+  .support{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px}
+  .box h3{margin-top:0;font-size:22px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:10px 14px;border-radius:10px;display:block;margin:8px 0}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px}
+  form{display:grid;gap:14px}
+  label{font-weight:600;font-size:15px;display:grid;gap:6px}
+  input,textarea,select{font:inherit;padding:12px 14px;border:1px solid #cfc9c3;border-radius:10px;background:#fff}
+  input:focus,textarea:focus,select:focus{outline:3px solid #f7c4cc;border-color:var(--red)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .map{border-radius:20px;min-height:220px;background:
+    linear-gradient(90deg,transparent 49%,#d9e7d2 49%,#d9e7d2 51%,transparent 51%) 0 0/60px 60px,
+    linear-gradient(0deg,transparent 49%,#d9e7d2 49%,#d9e7d2 51%,transparent 51%) 0 0/60px 60px,#eef5ea;position:relative;margin-top:16px;border:1px solid var(--line)}
+  .map .river{position:absolute;left:-5%;right:-5%;top:58%;height:28px;background:#b9d8f0;transform:rotate(-8deg);border-radius:20px}
+  .map .pin{position:absolute;left:46%;top:30%}
+  .note{font-size:14px;color:var(--muted)}
+
+  footer{background:#141518;color:#c9ccd3;padding:48px 0 30px;font-size:15px}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;margin:0 0 10px}
+  footer a{color:#c9ccd3;text-decoration:none}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+  .copy{border-top:1px solid #2a2c31;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+
+  @media (max-width:960px){
+    .menu{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;padding:10px 20px 20px;border-bottom:1px solid var(--line)}
+    .menu.open{display:flex}
+    .burger{display:block}
+    .nav .btn{display:none}
+    .hero .wrap,.about,.support,.contact{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid3,.join,.join.two{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    section{padding:60px 0}
+    .event{grid-template-columns:70px 1fr}
+    .event .btn{display:none}
+    .row2{grid-template-columns:1fr}
+    .table th:nth-child(3),.table td:nth-child(3){display:none}
+    .emergency .num{font-size:60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>DEMO PREDLOG</b> · To ni uradna stran. Ime, novice, številke in kontaktni podatki so primeri za prikaz.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="#c8102e"/>
+        <path d="M24 9c2 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 2-15z" fill="#fff"/>
+        <path d="M24 25c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2-.5-2 0-4 0-6z" fill="#f2b705"/>
+      </svg>
+      <span>Gasilsko društvo<small>Na pomoč!</small></span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#o-nas">O društvu</a></li>
+      <li><a href="#novice">Novice</a></li>
+      <li><a href="#intervencije">Intervencije</a></li>
+      <li><a href="#pridruzi-se">Pridruži se</a></li>
+      <li><a href="#dogodki">Dogodki</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a class="btn" href="#podpora">Podpri nas</a>
+    <button class="burger" aria-label="Odpri meni" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#222" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Prostovoljni gasilci</span>
+      <h1>Ko gre za varnost, smo tu. Podnevi in ponoči.</h1>
+      <p class="lead">Smo prostovoljci, ki gasimo požare, pomagamo ob poplavah in prometnih nesrečah ter skrbimo, da je naš kraj pripravljen na nepredvidljivo.</p>
+      <div class="cta">
+        <a class="btn" href="#pridruzi-se">Postani gasilec</a>
+        <a class="btn ghost" href="#intervencije">Zadnje intervencije</a>
+      </div>
+    </div>
+    <div class="emergency" role="note" aria-label="Klic v sili">
+      <h2>V nujnih primerih pokliči</h2>
+      <div class="num">112</div>
+      <ul>
+        <li>Povej, <b>kaj</b> se je zgodilo in <b>kje</b>.</li>
+        <li>Navedi, ali so ogroženi ljudje.</li>
+        <li>Ne prekini klica, dokler te operater ne vpraša vsega.</li>
+      </ul>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30c240 30 480 30 720 10S1200 0 1440 20v40z" fill="#fff"/></svg>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>150+</b><span>let gasilske tradicije (primer)</span></div>
+    <div class="stat"><b>86</b><span>intervencij v letu 2026 (primer)</span></div>
+    <div class="stat"><b>64</b><span>operativnih gasilk in gasilcev (primer)</span></div>
+    <div class="stat"><b>24/7</b><span>pripravljenost na klic</span></div>
+  </div>
+</div>
+
+<section id="o-nas">
+  <div class="wrap about">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 260" width="100%">
+        <rect x="0" y="210" width="400" height="8" rx="4" fill="#e7cfc6"/>
+        <rect x="40" y="110" width="230" height="95" rx="10" fill="#c8102e"/>
+        <rect x="270" y="135" width="95" height="70" rx="10" fill="#a50d26"/>
+        <rect x="285" y="145" width="45" height="30" rx="5" fill="#cfe6f7"/>
+        <rect x="60" y="125" width="40" height="30" rx="4" fill="#fff" opacity=".9"/>
+        <rect x="110" y="125" width="40" height="30" rx="4" fill="#fff" opacity=".9"/>
+        <rect x="160" y="125" width="40" height="30" rx="4" fill="#fff" opacity=".9"/>
+        <rect x="40" y="170" width="230" height="8" fill="#f2b705"/>
+        <path d="M60 105 L250 60" stroke="#9aa0a6" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 100 L240 62" stroke="#c4c8cc" stroke-width="3" stroke-dasharray="6 8"/>
+        <rect x="335" y="120" width="22" height="10" rx="3" fill="#2f6bd8"/>
+        <circle cx="95" cy="210" r="22" fill="#222"/><circle cx="95" cy="210" r="9" fill="#bbb"/>
+        <circle cx="215" cy="210" r="22" fill="#222"/><circle cx="215" cy="210" r="9" fill="#bbb"/>
+        <circle cx="320" cy="210" r="22" fill="#222"/><circle cx="320" cy="210" r="9" fill="#bbb"/>
+        <text x="155" y="198" font-family="system-ui" font-size="15" font-weight="800" fill="#fff" text-anchor="middle">GASILCI</text>
+      </svg>
+    </div>
+    <div>
+      <span class="tag">O društvu</span>
+      <h2 style="font-size:clamp(28px,3.4vw,38px);margin:10px 0 12px">Prostovoljci z znanjem, opremo in srcem</h2>
+      <p>Društvo združuje gasilke in gasilce vseh generacij. Redno se usposabljamo, vzdržujemo vozila in opremo ter sodelujemo z sosednjimi društvi, civilno zaščito in občino.</p>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Požari in tehnične nesreče</b>: gašenje, reševanje iz vozil, nevarne snovi.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Poplave in neurja</b>: črpanje vode, zaščita objektov, pomoč prebivalcem ob rekah in potokih.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Preventiva</b>: obiski vrtcev in šol, vaje evakuacije, svetovanje o požarni varnosti.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="novice" class="soft">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Novice</h2><p>Kaj se dogaja v društvu. Primeri prispevkov, ki bi jih Claude pripravljal iz vaših zapiskov in fotografij.</p></div>
+      <a class="link" href="#">Vse novice →</a>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <div class="thumb" style="background:linear-gradient(135deg,#ffd9cf,#ffb4a3)"><svg width="80" height="80" viewBox="0 0 24 24"><path d="M12 2c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3-1-3 0-6 1-8z" fill="#c8102e"/></svg></div>
+        <div class="body"><span class="tag">Usposabljanje</span><h3>Vaja reševanja iz osebnega vozila</h3><p>Dvanajst članov je preizkusilo novo hidravlično orodje na izrabljenem vozilu.</p><span class="date">5. december 2026 · primer</span></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background:linear-gradient(135deg,#d7e8fb,#a9cbf2)"><svg width="80" height="80" viewBox="0 0 24 24"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2-2 4.5-2S19 15 21 15M3 19c2 0 2-2 4.5-2S10 19 12 19s2-2 4.5-2S19 19 21 19" stroke="#1d4fb8" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 3l4 7H8z" fill="#1d4fb8"/></svg></div>
+        <div class="body"><span class="tag">Intervencija</span><h3>Pomoč ob visoki vodi</h3><p>Po obilnem deževju smo črpali vodo iz kleti in postavljali protipoplavne vreče.</p><span class="date">21. november 2026 · primer</span></div>
+      </article>
+      <article class="card">
+        <div class="thumb" style="background:linear-gradient(135deg,#fff1c9,#ffe08a)"><svg width="80" height="80" viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z" fill="#b07d00"/><rect x="10" y="13" width="4" height="7" fill="#fff"/></svg></div>
+        <div class="body"><span class="tag">Preventiva</span><h3>Oktober, mesec požarne varnosti</h3><p>Na dnevu odprtih vrat smo obiskovalcem pokazali, kako uporabiti gasilnik in kam namestiti javljalnik dima.</p><span class="date">18. oktober 2026 · primer</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="intervencije">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Zadnje intervencije</h2><p>Pregleden seznam, ki ga je mogoče posodabljati vsak teden. Podatki so primeri.</p></div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Datum</th><th>Vrsta</th><th>Kraj</th><th>Opis</th></tr></thead>
+      <tbody>
+        <tr><td>9. 12. 2026</td><td><span class="pill p-tech">Tehnična</span></td><td>center</td><td>Odstranitev podrtega drevesa s ceste</td></tr>
+        <tr><td>2. 12. 2026</td><td><span class="pill p-fire">Požar</span></td><td>okolica</td><td>Požar v dimniku stanovanjske hiše</td></tr>
+        <tr><td>21. 11. 2026</td><td><span class="pill p-water">Poplava</span></td><td>center</td><td>Črpanje vode iz kleti, tri objekti</td></tr>
+        <tr><td>14. 11. 2026</td><td><span class="pill p-tech">Tehnična</span></td><td>avtocesta</td><td>Pomoč ob prometni nesreči, zavarovanje kraja</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pridruzi-se" class="soft">
+  <div class="wrap">
+    <div class="head"><div><h2>Pridruži se nam</h2><p>Gasilec lahko postane vsak, ki želi pomagati. Opremo in usposabljanje zagotovimo mi.</p></div></div>
+    <div class="join two">
+      <div class="card"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M4 14h16l-2-6H6z" fill="#c8102e"/><rect x="3" y="14" width="18" height="4" rx="1" fill="#c8102e"/></svg></div><h3>Operativni gasilci</h3><p>Od 18. leta. Tečaj za gasilca, zdravniški pregled in redne vaje.</p></div>
+      <div class="card"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z" fill="#c8102e"/></svg></div><h3>Podporni člani</h3><p>Pomagaš pri prireditvah, administraciji ali kot veteran s svojimi izkušnjami.</p></div>
+    </div>
+    <div class="banner">
+      <div><h3>Zanima te? Pridi na odprti večer.</h3><p>Vsak prvi četrtek v mesecu ob 18.00 v gasilskem domu (primer termina).</p></div>
+      <a class="btn" href="#kontakt">Pošlji prijavo</a>
+    </div>
+  </div>
+</section>
+
+<section id="dogodki">
+  <div class="wrap">
+    <div class="head"><div><h2>Prihajajoči dogodki</h2><p>Primeri dogodkov, ki jih je mogoče dodajati sproti.</p></div></div>
+    <div class="events">
+      <div class="event"><div class="cal"><b>19</b><span>dec</span></div><div><h3>Božično-novoletno srečanje članov</h3><p>Gasilski dom · 19.00</p></div><a class="btn" href="#kontakt">Več</a></div>
+      <div class="event"><div class="cal"><b>24</b><span>jan</span></div><div><h3>Letni občni zbor društva</h3><p>Gasilski dom · 18.00</p></div><a class="btn" href="#kontakt">Več</a></div>
+      <div class="event"><div class="cal"><b>07</b><span>maj</span></div><div><h3>Dan odprtih vrat</h3><p>Ogled vozil, prikaz gašenja in uporabe gasilnika · 10.00</p></div><a class="btn" href="#kontakt">Več</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="podpora" class="soft">
+  <div class="wrap support">
+    <div class="box">
+      <span class="tag">Podpri nas</span>
+      <h3 style="margin-top:12px">Del dohodnine nameni gasilcem</h3>
+      <p>Vsak davčni zavezanec lahko do 1 % dohodnine nameni društvu, ki deluje v splošno korist. Tebe to ne stane nič, nam pa pomaga pri nakupu opreme.</p>
+      <p>Na eDavkih izberi obrazec za namenitev dela dohodnine in vpiši davčno številko društva:</p>
+      <span class="mono">Davčna številka: 00000000 (primer)</span>
+      <p class="note">Donacije na račun: SI56 0000 0000 0000 000 (primer)</p>
+    </div>
+    <div class="box">
+      <h3>Za podjetja in občane</h3>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Požarna straža na prireditvah</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Praktično usposabljanje za uporabo gasilnikov</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Vaje evakuacije v podjetjih, šolah in vrtcih</span></li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn" href="#kontakt">Pošlji povpraševanje</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap contact">
+    <div>
+      <h2 style="font-size:clamp(28px,3.4vw,38px);margin:0 0 10px">Kontakt</h2>
+      <p><b>Gasilski dom</b><br>Gasilska ulica 1, 8000 Primer</p>
+      <p><b>E-pošta:</b> info@primer-gasilci.si<br><b>Uradne ure:</b> četrtek 18.00–20.00 (primer)</p>
+      <p class="note">Za nujne primere vedno kliči <b>112</b>. E-pošta ni namenjena prijavi nesreč.</p>
+      <div class="map" aria-label="Ponazoritev zemljevida"><div class="river"></div><svg class="pin" width="40" height="52" viewBox="0 0 24 32"><path d="M12 0C5 0 0 5 0 12c0 9 12 20 12 20s12-11 12-20C24 5 19 0 12 0z" fill="#c8102e"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></div>
+    </div>
+    <div class="box">
+      <h3>Pišite nam</h3>
+      <form onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false;this.reset();">
+        <div class="row2">
+          <label>Ime in priimek<input required name="ime" autocomplete="name"></label>
+          <label>E-pošta<input required type="email" name="email" autocomplete="email"></label>
+        </div>
+        <label>Zadeva
+          <select name="zadeva">
+            <option>Želim se pridružiti</option>
+            <option>Požarna straža ali usposabljanje</option>
+            <option>Donacija ali sponzorstvo</option>
+            <option>Drugo</option>
+          </select>
+        </label>
+        <label>Sporočilo<textarea name="sporocilo" rows="5" required></textarea></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" required style="margin-top:6px"> Strinjam se z obdelavo osebnih podatkov za odgovor na sporočilo.</label>
+        <button class="btn" type="submit" style="justify-self:start">Pošlji sporočilo</button>
+        <p class="ok note" hidden>Hvala! To je demo, zato sporočilo ni bilo poslano.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Gasilsko društvo</h4><p>Prostovoljno, strokovno in vedno pripravljeni. Na pomoč!</p></div>
+      <div><h4>Povezave</h4><ul><li><a href="#o-nas">O društvu</a></li><li><a href="#novice">Novice</a></li><li><a href="#pridruzi-se">Pridruži se</a></li><li><a href="#podpora">Podpri nas</a></li></ul></div>
+      <div><h4>Nujni klic</h4><p style="font-size:34px;font-weight:900;color:#fff;margin:0">112</p></div>
+    </div>
+    <div class="copy"><span>Demo predlog spletne strani · vsebina je primer</span><span>Zasebnost · Piškotki: stran ne uporablja piškotkov</span></div>
+  </div>
+</footer>
+</body>
+</html>
