@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gasilsko društvo Brežice: predlog prenove</title>
-<meta name="description" content="Predlog prenove spletne strani Gasilskega društva Brežice. Vsebina je primer.">
+<title>PGD Brežice: predlog prenove spletne strani</title>
+<meta name="description" content="Predlog prenove spletne strani PGD Brežice.">
 <meta name="robots" content="noindex, nofollow">
 <style>
   :root{
@@ -81,6 +81,15 @@
   .date{font-size:14px;color:var(--muted)}
 
   .join.two{grid-template-columns:repeat(2,1fr)}
+  .timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;position:relative}
+  .timeline li{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;border-top:4px solid var(--red)}
+  .timeline b{display:block;font-size:26px;color:var(--red)}
+  .timeline span{font-size:15px;color:var(--muted)}
+  .fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .veh{background:var(--soft);border-radius:var(--radius);padding:20px 22px;border-left:5px solid var(--red)}
+  .veh b{display:block;font-size:22px}
+  .veh span{color:var(--muted);font-size:15px}
+  @media (max-width:960px){.timeline{grid-template-columns:1fr}.fleet{grid-template-columns:1fr}}
   /* interventions */
   .table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
   .table th,.table td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15.5px}
@@ -157,20 +166,22 @@
 </head>
 <body>
 
-<div class="demo-bar"><b>PREDLOG PRENOVE</b> · To ni uradna stran društva. Novice, številke in kontaktni podatki so izmišljeni primeri za prikaz.</div>
+<div class="demo-bar"><b>PREDLOG PRENOVE</b> · Podatki o društvu so z gasilskazveza-brezice.si in Facebook strani društva. Novice, intervencije in dogodki so primeri.</div>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">
-      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+      <img src="logo.png" alt="Logotip PGD Brežice" width="44" height="44" style="border-radius:50%;object-fit:cover" onerror="this.remove();document.getElementById('logo-svg').style.display='block'">
+      <svg id="logo-svg" style="display:none" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="23" fill="#c8102e"/>
         <path d="M24 9c2 6 9 9 9 18a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-11 2-15z" fill="#fff"/>
         <path d="M24 25c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2-.5-2 0-4 0-6z" fill="#f2b705"/>
       </svg>
-      <span>Gasilsko društvo Brežice<small>Na pomoč!</small></span>
+      <span>PGD Brežice<small>V službi ljudstva.</small></span>
     </a>
     <ul class="menu" id="menu">
       <li><a href="#o-nas">O društvu</a></li>
+      <li><a href="#vozila">Vozila</a></li>
       <li><a href="#novice">Novice</a></li>
       <li><a href="#intervencije">Intervencije</a></li>
       <li><a href="#pridruzi-se">Pridruži se</a></li>
@@ -188,7 +199,7 @@
 <section class="hero" style="padding:0">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Prostovoljni gasilci · Brežice</span>
+      <span class="eyebrow">Prostovoljno gasilsko društvo Brežice · od leta 1882</span>
       <h1>Ko gre za varnost, smo tu. Podnevi in ponoči.</h1>
       <p class="lead">Smo prostovoljci, ki gasimo požare, pomagamo ob poplavah in prometnih nesrečah ter skrbimo, da so Brežice pripravljene na nepredvidljivo.</p>
       <div class="cta">
@@ -211,9 +222,9 @@
 
 <div class="wrap">
   <div class="stats">
-    <div class="stat"><b>150+</b><span>let gasilske tradicije (primer)</span></div>
-    <div class="stat"><b>86</b><span>intervencij v letu 2026 (primer)</span></div>
-    <div class="stat"><b>64</b><span>operativnih gasilk in gasilcev (primer)</span></div>
+    <div class="stat"><b>1882</b><span>leto ustanovitve društva</span></div>
+    <div class="stat"><b>~30</b><span>intervencij v povprečju na leto</span></div>
+    <div class="stat"><b>62</b><span>članic in članov</span></div>
     <div class="stat"><b>24/7</b><span>pripravljenost na klic</span></div>
   </div>
 </div>
@@ -241,13 +252,40 @@
     </div>
     <div>
       <span class="tag">O društvu</span>
-      <h2 style="font-size:clamp(28px,3.4vw,38px);margin:10px 0 12px">Prostovoljci z znanjem, opremo in srcem</h2>
-      <p>Društvo združuje gasilke in gasilce vseh generacij. Redno se usposabljamo, vzdržujemo vozila in opremo ter sodelujemo z drugimi društvi v Posavju, civilno zaščito in občino.</p>
+      <h2 style="font-size:clamp(28px,3.4vw,38px);margin:10px 0 12px">Več kot 140 let v službi ljudstva</h2>
+      <p>Prostovoljna gasilska četa v Brežicah je bila ustanovljena leta 1882, pred tem je v mestu 12 let delovala požarna straža. Začelo je 20 mož, večinoma starejših mestnih obrtnikov. Danes ima društvo 62 članov in povprečno okoli 30 intervencij na leto v mestu in občini Brežice. Sodelujemo tudi v projektu Interreg SLO-HR C.A.R.M.E.N. in projektu Heroji skupnosti.</p>
       <ul class="checks">
         <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Požari in tehnične nesreče</b>: gašenje, reševanje iz vozil, nevarne snovi.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Poplave in neurja</b>: črpanje vode, zaščita objektov, pomoč prebivalcem ob Savi in Krki.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c8102e"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span><b>Preventiva</b>: obiski vrtcev in šol, vaje evakuacije, svetovanje o požarni varnosti.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="zgodovina" class="soft">
+  <div class="wrap">
+    <div class="head"><div><h2>Iz zgodovine društva</h2><p>Mejniki, ki so oblikovali brežiško gasilstvo.</p></div></div>
+    <ol class="timeline">
+      <li><b>1882</b><span>Ustanovitev prostovoljne gasilske čete z 20 člani.</span></li>
+      <li><b>1918</b><span>Po razpadu Avstro-Ogrske je bila na gasilskem domu prvič izobešena slovenska zastava.</span></li>
+      <li><b>1927</b><span>Prva motorna brizgalna na kolesih, Mercedes-Benz z zmogljivostjo 800 l/min. Prvi večji požar je uničil skoraj trideset kmetij v Rigoncah.</span></li>
+      <li><b>1932</b><span>Po požaru v bolnišnici društvo kupi 16 m leseno lestev Magirus.</span></li>
+      <li><b>1941</b><span>Med okupacijo je bila odvzeta večina opreme in društvo je prenehalo delovati.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="vozila">
+  <div class="wrap">
+    <div class="head"><div><h2>Vozila in oprema</h2><p>Vozni park, s katerim posredujemo v mestu in občini.</p></div></div>
+    <div class="fleet">
+      <div class="veh"><b>AC 24/70</b><span>Avtocisterna · Iveco</span></div>
+      <div class="veh"><b>ALK</b><span>Avtolestev · Iveco Magirus</span></div>
+      <div class="veh"><b>GVC 16/25</b><span>Gasilsko vozilo s cisterno · MAN</span></div>
+      <div class="veh"><b>GVM-1</b><span>Gasilsko vozilo za prevoz moštva · Renault Master</span></div>
+      <div class="veh"><b>PV1</b><span>Poveljniško vozilo · Ford Ranger</span></div>
+      <div class="veh"><b>Prikolica</b><span>Logistična prikolica z 1.100 l penila</span></div>
     </div>
   </div>
 </section>
@@ -300,7 +338,7 @@
       <div class="card"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z" fill="#c8102e"/></svg></div><h3>Podporni člani</h3><p>Pomagaš pri prireditvah, administraciji ali kot veteran s svojimi izkušnjami.</p></div>
     </div>
     <div class="banner">
-      <div><h3>Zanima te? Pridi na odprti večer.</h3><p>Vsak prvi četrtek v mesecu ob 18.00 v gasilskem domu (primer termina).</p></div>
+      <div><h3>Zanima te? Oglasi se v gasilskem domu.</h3><p>Dom na Cesti svobode 17 je odprt ob nedeljah od 10.30. Spoznaj ekipo in vprašaj, kako se pridružiš.</p></div>
       <a class="btn" href="#kontakt">Pošlji prijavo</a>
     </div>
   </div>
@@ -324,8 +362,8 @@
       <h3 style="margin-top:12px">Del dohodnine nameni gasilcem</h3>
       <p>Vsak davčni zavezanec lahko do 1 % dohodnine nameni društvu, ki deluje v splošno korist. Tebe to ne stane nič, nam pa pomaga pri nakupu opreme.</p>
       <p>Na eDavkih izberi obrazec za namenitev dela dohodnine in vpiši davčno številko društva:</p>
-      <span class="mono">Davčna številka: 00000000 (primer)</span>
-      <p class="note">Donacije na račun: SI56 0000 0000 0000 000 (primer)</p>
+      <span class="mono">Davčna številka: 25963511</span>
+      <p class="note">Donacije na transakcijski račun: 61000-0010337637 · društvo ni zavezanec za DDV</p>
     </div>
     <div class="box">
       <h3>Za podjetja in občane</h3>
@@ -343,8 +381,8 @@
   <div class="wrap contact">
     <div>
       <h2 style="font-size:clamp(28px,3.4vw,38px);margin:0 0 10px">Kontakt</h2>
-      <p><b>Gasilski dom</b><br>Primer naslova 1, 8250 Brežice</p>
-      <p><b>E-pošta:</b> info@primer-gasilci.si<br><b>Uradne ure:</b> četrtek 18.00–20.00 (primer)</p>
+      <p><b>Gasilski dom</b><br>Cesta svobode 17, 8250 Brežice<br>Odprto ob nedeljah od 10.30</p>
+      <p><b>E-pošta:</b> pgdbrezice@gmail.com<br><b>Predsednik:</b> Zlatko Fišer, 031 678 218<br><b>Poveljnik:</b> Srečko Proselc, 041 392 759</p>
       <p class="note">Za nujne primere vedno kliči <b>112</b>. E-pošta ni namenjena prijavi nesreč.</p>
       <div class="map" aria-label="Ponazoritev zemljevida"><div class="river"></div><svg class="pin" width="40" height="52" viewBox="0 0 24 32"><path d="M12 0C5 0 0 5 0 12c0 9 12 20 12 20s12-11 12-20C24 5 19 0 12 0z" fill="#c8102e"/><circle cx="12" cy="12" r="5" fill="#fff"/></svg></div>
     </div>
@@ -376,11 +414,11 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h4>Gasilsko društvo Brežice</h4><p>Prostovoljno, strokovno in vedno pripravljeni. Na pomoč!</p></div>
-      <div><h4>Povezave</h4><ul><li><a href="#o-nas">O društvu</a></li><li><a href="#novice">Novice</a></li><li><a href="#pridruzi-se">Pridruži se</a></li><li><a href="#podpora">Podpri nas</a></li></ul></div>
+      <div><h4>PGD Brežice</h4><p>Cesta svobode 17, 8250 Brežice<br>Matična številka 5206839</p><p><a href="https://www.facebook.com/pgdbrezice/">Facebook</a> · <a href="https://www.instagram.com/gasilcibrezice">Instagram</a></p></div>
+      <div><h4>Povezave</h4><ul><li><a href="#o-nas">O društvu</a></li><li><a href="#vozila">Vozila</a></li><li><a href="#novice">Novice</a></li><li><a href="#pridruzi-se">Pridruži se</a></li><li><a href="#podpora">Podpri nas</a></li></ul></div>
       <div><h4>Nujni klic</h4><p style="font-size:34px;font-weight:900;color:#fff;margin:0">112</p></div>
     </div>
-    <div class="copy"><span>Predlog prenove spletne strani · vsebina je primer</span><span>Zasebnost · Piškotki: stran ne uporablja piškotkov</span></div>
+    <div class="copy"><span>Predlog prenove spletne strani PGD Brežice</span><span>Zasebnost · Piškotki: stran ne uporablja piškotkov</span></div>
   </div>
 </footer>
 </body>

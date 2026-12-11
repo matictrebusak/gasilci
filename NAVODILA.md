@@ -34,7 +34,7 @@ Kje je kaj v datoteki:
 
 | Kaj želiš spremeniti | Poišči v datoteki |
 | --- | --- |
-| Ime društva v glavi | `Gasilsko društvo<small>` |
+| Ime društva v glavi | `PGD Brežice<small>` |
 | Opozorilo na vrhu (demo) | `demo-bar` (celo vrstico `<div class="demo-bar">...</div>` lahko izbrišeš) |
 | Številke (leta, intervencije, člani) | `class="stat"` |
 | Novice | `id="novice"` |
@@ -48,10 +48,7 @@ Nasvet: preden spremeniš večji kos, kopiraj celotno vsebino datoteke v beležn
 
 ## 5. Logotip
 
-1. V repozitoriju klikni **Add file**, nato **Upload files** in naloži `logo.png`.
-2. V `index.html` poišči `<svg width="44" height="44"` (prvi znak v glavi) in celoten `<svg ...>...</svg>` blok zamenjaj z:
-   `<img src="logo.png" alt="Logotip" width="44" height="44">`
-3. **Commit changes**.
+Stran je že pripravljena za logotip. V repozitoriju klikni **Add file**, nato **Upload files**, naloži sliko z imenom `logo.png` (kvadratna, vsaj 200 x 200 px) in klikni **Commit changes**. Logotip se samodejno prikaže v glavi strani. Dokler ga ni, se prikazuje začasni znak.
 
 ## Pomembno
 
