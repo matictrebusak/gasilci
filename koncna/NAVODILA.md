@@ -18,7 +18,7 @@ Iskani niz v datoteki → kaj spremeniš:
 
 - `v letu 2026` → novo leto (pojavi se v statistiki večkrat, zamenjaj vse).
 - `>80<` (dvakrat) in številke ob vrstah intervencij (`61`, `11`, `6`, `2`) → nove številke iz SPIN, poročilo »Aktivnosti enot«.
-- `nujnih odpiranj vrat`, `požarov v objektih`, `požari vozil`, `reševanja ljudi` → številke pred temi besedili.
+- `nujnih odpiranj vrat`, `požarov v objektih`, `posredovanji ob udaru strele`, `reševanja ljudi` → številke pred temi besedili.
 - `članic in članov` → število članov (pred besedilom).
 
 Po volitvah: poišči `Predsednik` in `Poveljnik` ter zamenjaj ime in telefonsko številko (dvakrat: prikazana številka in tista v `tel:+386…`).
