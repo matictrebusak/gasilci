@@ -31,7 +31,7 @@ Po volitvah: poišči `Predsednik` in `Poveljnik` ter zamenjaj ime in telefonsko
 
 ## Slika za deljenje na Facebooku
 
-- Datoteka `koncna/og.jpg` (1200 × 630). Na voljo so tudi `og-a.jpg`, `og-b.jpg`, `og-c.jpg`.
+- Datoteka `koncna/og.jpg` (1200 × 630). Zamenjaš jo z novo sliko enake velikosti in enakega imena.
 - Ko bo stran na domeni pgd-brezice.si, v `index.html` poišči `matictrebusak.github.io/gasilci/koncna/` in ga zamenjaj z `pgd-brezice.si/`. Takrat odstrani tudi vrstico `<meta name="robots" content="noindex">`, da jo Google najde.
 
 ## Varnost
